@@ -1,0 +1,808 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080c0e">
+<title>WILD. — Digital Wildlife Encyclopedia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#080c0e;
+ --panel:#101719;
+ --panel2:#151e20;
+ --text:#edf5ef;
+ --muted:#91a19b;
+ --green:#b7f36b;
+ --cyan:#7be8d5;
+ --line:rgba(255,255,255,.09);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+ background:var(--bg);color:var(--text);
+ font-family:Manrope,sans-serif;
+ overflow-x:hidden;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;object-fit:cover}
+::selection{background:var(--green);color:#07100b}
+
+nav{
+ position:fixed;z-index:100;top:0;width:100%;
+ height:76px;padding:0 7%;
+ display:flex;align-items:center;justify-content:space-between;
+ background:rgba(8,12,14,.78);
+ backdrop-filter:blur(22px);
+ border-bottom:1px solid var(--line);
+}
+.logo{font-size:25px;font-weight:800;letter-spacing:-1.5px}
+.logo span{color:var(--green)}
+.nav-links{display:flex;gap:30px}
+.nav-links a{font-size:12px;color:#b1beb8;transition:.3s}
+.nav-links a:hover{color:var(--green)}
+.nav-right{display:flex;align-items:center;gap:15px}
+.nav-tag{font-size:10px;color:var(--green);letter-spacing:2px}
+.menu-btn{display:none;background:none;border:0;color:white;font-size:25px}
+
+.hero{
+ min-height:850px;padding:170px 7% 85px;
+ position:relative;overflow:hidden;
+ display:flex;flex-direction:column;justify-content:center;
+}
+.hero:before{
+ content:"";position:absolute;width:550px;height:550px;
+ background:#9ce75c;opacity:.10;filter:blur(150px);
+ right:-150px;top:100px;border-radius:50%;
+ pointer-events:none;
+}
+.eyebrow{
+ color:var(--green);font-size:10px;
+ letter-spacing:4px;text-transform:uppercase;
+ margin-bottom:28px;
+}
+.hero h1{
+ font-size:clamp(65px,11vw,145px);
+ line-height:.91;letter-spacing:-10px;
+ font-weight:600;position:relative;z-index:1;
+}
+.hero h1 span{
+ color:transparent;
+ -webkit-text-stroke:1px var(--green);
+}
+.hero-desc{
+ max-width:490px;color:var(--muted);
+ font-size:14px;line-height:1.9;margin-top:35px;
+}
+.hero-actions{display:flex;gap:14px;margin-top:35px;flex-wrap:wrap}
+.btn{
+ padding:15px 24px;border-radius:40px;
+ background:var(--green);color:#0a120b;
+ border:1px solid var(--green);font-size:12px;
+ font-weight:800;transition:.3s;
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 35px #b7f36330}
+.btn-outline{background:transparent;color:var(--text);border-color:var(--line)}
+.hero-image{
+ height:420px;margin-top:70px;border-radius:18px;
+ overflow:hidden;position:relative;
+ border:1px solid var(--line);
+}
+.hero-image img{height:100%;transition:1s}
+.hero-image:hover img{transform:scale(1.035)}
+.image-overlay{
+ position:absolute;inset:0;
+ background:linear-gradient(0deg,#080c0e 0%,transparent 65%);
+}
+.image-caption{
+ position:absolute;bottom:30px;left:35px;
+ font-size:11px;letter-spacing:3px;color:#dce9df;
+}
+
+section{padding:105px 7%}
+.section-top{
+ display:flex;justify-content:space-between;
+ align-items:end;gap:30px;margin-bottom:45px;
+}
+.label{
+ color:var(--green);font-size:10px;
+ letter-spacing:3px;text-transform:uppercase;
+ margin-bottom:17px;
+}
+h2{
+ font-size:clamp(35px,5vw,65px);
+ letter-spacing:-3px;line-height:1.05;font-weight:600;
+}
+.section-top p{
+ color:var(--muted);font-size:12px;
+ max-width:300px;line-height:1.8;
+}
+.stats{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:14px;margin-top:25px;
+}
+.stat{
+ background:var(--panel);border:1px solid var(--line);
+ padding:27px;border-radius:15px;
+}
+.stat strong{font-size:clamp(27px,4vw,43px);color:var(--green)}
+.stat p{font-size:11px;color:var(--muted);margin-top:9px;line-height:1.6}
+
+.catalog{background:#0b1113}
+.catalog-tools{
+ display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px;
+}
+.search{
+ flex:1;min-width:220px;
+ background:var(--panel);border:1px solid var(--line);
+ color:white;padding:15px 18px;border-radius:10px;outline:none;
+}
+.search:focus{border-color:var(--green)}
+.filter{
+ border:1px solid var(--line);background:var(--panel);
+ color:#b8c5bd;padding:13px 17px;border-radius:30px;
+ font-size:11px;transition:.2s;
+}
+.filter.active,.filter:hover{
+ background:var(--green);color:#07100b;border-color:var(--green);
+}
+.animal-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+}
+.animal-card{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:15px;overflow:hidden;transition:.35s;
+}
+.animal-card:hover{
+ transform:translateY(-7px);
+ border-color:#b7f36370;
+}
+.animal-photo{height:250px;position:relative;overflow:hidden}
+.animal-photo img{height:100%;transition:.7s}
+.animal-card:hover .animal-photo img{transform:scale(1.06)}
+.animal-number{
+ position:absolute;top:15px;left:15px;
+ background:#080c0ebd;padding:7px 10px;
+ border-radius:30px;font-size:10px;color:var(--green);
+}
+.animal-info{padding:22px}
+.animal-category{
+ color:var(--green);font-size:9px;
+ letter-spacing:2px;text-transform:uppercase;
+}
+.animal-info h3{font-size:23px;margin-top:9px}
+.animal-info p{
+ color:var(--muted);font-size:11px;
+ line-height:1.8;margin-top:10px;min-height:40px;
+}
+.card-bottom{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-top:20px;
+}
+.details-btn{
+ border:0;background:none;color:var(--green);
+ font-size:11px;font-weight:700;
+}
+.favorite{
+ background:var(--panel2);border:1px solid var(--line);
+ width:35px;height:35px;border-radius:50%;
+ color:white;font-size:16px;
+}
+.favorite.saved{color:#ff8585;border-color:#ff8585}
+.empty{grid-column:1/-1;color:var(--muted);padding:40px;text-align:center}
+
+.habitats{background:var(--panel)}
+.habitat-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+}
+.habitat{
+ min-height:300px;border-radius:15px;overflow:hidden;
+ position:relative;border:1px solid var(--line);
+}
+.habitat img{height:100%;position:absolute;inset:0;transition:.7s}
+.habitat:hover img{transform:scale(1.06)}
+.habitat:after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(0deg,#060b0de8,transparent 80%);
+}
+.habitat-text{position:absolute;z-index:1;bottom:24px;left:24px}
+.habitat-text h3{font-size:24px}
+.habitat-text p{font-size:11px;color:#c0cbc5;margin-top:8px}
+
+.danger{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:55px;align-items:center;
+}
+.danger img{height:470px;border-radius:15px}
+.danger p{
+ color:var(--muted);font-size:13px;line-height:2;margin-top:22px;
+}
+.danger-list{margin-top:25px;display:grid;gap:14px}
+.danger-item{
+ border-bottom:1px solid var(--line);
+ padding-bottom:14px;font-size:12px;color:#d2ded5;
+}
+.danger-item span{color:var(--green);margin-right:10px}
+
+.quiz{background:#0d1516}
+.quiz-box{
+ background:linear-gradient(135deg,#182523,#101719);
+ border:1px solid var(--line);border-radius:20px;
+ padding:45px;max-width:800px;
+}
+.quiz-count{font-size:10px;color:var(--green);letter-spacing:3px}
+.quiz-box h3{font-size:27px;margin:20px 0}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.answer{
+ background:#202c2b;color:white;border:1px solid var(--line);
+ padding:16px;border-radius:10px;text-align:left;font-size:12px;
+ transition:.2s;
+}
+.answer:hover{border-color:var(--green)}
+.answer.correct{background:#254b32;border-color:var(--green)}
+.answer.wrong{background:#482a2a;border-color:#ff7777}
+.quiz-result{font-size:12px;color:var(--green);margin-top:20px;min-height:20px}
+.quiz-next{margin-top:20px;display:none}
+
+footer{
+ padding:45px 7%;border-top:1px solid var(--line);
+ display:flex;justify-content:space-between;gap:25px;
+ color:var(--muted);font-size:11px;flex-wrap:wrap;
+}
+footer a{color:var(--green)}
+.modal{
+ position:fixed;inset:0;background:#000c;
+ z-index:200;display:none;align-items:center;
+ justify-content:center;padding:18px;backdrop-filter:blur(12px);
+}
+.modal.open{display:flex}
+.modal-content{
+ width:min(760px,100%);max-height:90vh;overflow:auto;
+ background:#111a1c;border:1px solid var(--line);
+ border-radius:18px;position:relative;
+}
+.modal-content img{height:300px}
+.modal-body{padding:28px}
+.modal-body h2{font-size:35px}
+.modal-body p{color:var(--muted);font-size:13px;line-height:1.9;margin-top:15px}
+.modal-facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:25px}
+.modal-fact{background:var(--panel2);padding:15px;border-radius:10px}
+.modal-fact small{color:var(--green);font-size:9px;letter-spacing:1px}
+.modal-fact p{margin-top:7px}
+.close{
+ position:absolute;right:15px;top:15px;z-index:2;
+ background:#080c0ecc;border:1px solid var(--line);
+ color:white;width:38px;height:38px;border-radius:50%;
+}
+.reveal{opacity:0;transform:translateY(25px);transition:.8s}
+.reveal.show{opacity:1;transform:none}
+
+@media(max-width:850px){
+ .nav-links{gap:14px}
+ .nav-links a{font-size:10px}
+ .animal-grid{grid-template-columns:repeat(2,1fr)}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .habitat-grid{grid-template-columns:1fr 1fr}
+ .danger{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ nav{padding:0 5%;height:65px}
+ .nav-links{
+  display:none;position:absolute;top:65px;left:0;width:100%;
+  padding:25px;background:#101719;flex-direction:column;
+ }
+ .nav-links.open{display:flex}
+ .menu-btn{display:block}
+ .nav-tag{display:none}
+ .hero{padding:135px 6% 60px;min-height:auto}
+ .hero h1{letter-spacing:-5px}
+ .hero-image{height:300px;margin-top:45px}
+ section{padding:75px 6%}
+ .section-top{display:block}
+ .section-top p{margin-top:20px}
+ .animal-grid{grid-template-columns:1fr}
+ .animal-photo{height:270px}
+ .habitat-grid{grid-template-columns:1fr}
+ .habitat{min-height:260px}
+ .stats{gap:9px}
+ .stat{padding:17px}
+ .danger img{height:310px}
+ .quiz-box{padding:24px}
+ .answers{grid-template-columns:1fr}
+ footer{padding:35px 6%;flex-direction:column}
+ .modal-content img{height:220px}
+ .modal-facts{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+ <a href="#" class="logo">WILD<span>.</span></a>
+ <div class="nav-links" id="navLinks">
+  <a href="#about">О проекте</a>
+  <a href="#catalog">Животные</a>
+  <a href="#habitats">Экосистемы</a>
+  <a href="#protection">Защита природы</a>
+  <a href="#quiz">Викторина</a>
+ </div>
+ <div class="nav-right">
+  <span class="nav-tag">WILDLIFE / 2026</span>
+  <button class="menu-btn" id="menuBtn" aria-label="Открыть меню">☰</button>
+ </div>
+</nav>
+
+<header class="hero">
+ <div class="eyebrow">DIGITAL WILDLIFE ENCYCLOPEDIA</div>
+ <h1>THE WORLD<br>IS <span>WILD.</span></h1>
+ <p class="hero-desc">
+  Исследуй удивительный мир животных.
+  Открывай неизвестные виды, изучай экосистемы
+  и узнавай, почему жизнь на нашей планете бесценна.
+ </p>
+ <div class="hero-actions">
+  <a class="btn" href="#catalog">Исследовать животных ↗</a>
+  <a class="btn btn-outline" href="#about">О проекте</a>
+ </div>
+ <div class="hero-image">
+  <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=2000&q=90" alt="Дикая природа Африки">
+  <div class="image-overlay"></div>
+  <div class="image-caption">01 / THE BEAUTY OF THE NATURAL WORLD</div>
+ </div>
+</header>
+
+<section id="about">
+ <div class="section-top reveal">
+  <div>
+   <div class="label">01 / ABOUT WILD</div>
+   <h2>Планета полна<br>невероятной жизни.</h2>
+  </div>
+  <p>WILD — цифровое пространство для знакомства с животным миром, его разнообразием и удивительными особенностями.</p>
+ </div>
+ <div class="stats">
+  <div class="stat reveal"><strong>175K+</strong><p>Видов оценено в Красном списке IUCN</p></div>
+  <div class="stat reveal"><strong>49K+</strong><p>Оценённых видов находятся под угрозой исчезновения</p></div>
+  <div class="stat reveal"><strong>5</strong><p>Основных групп позвоночных животных</p></div>
+  <div class="stat reveal"><strong>1</strong><p>Общая планета, которую важно сохранять</p></div>
+ </div>
+ <p style="font-size:10px;color:#71817a;margin-top:15px;line-height:1.8">
+  Статистика IUCN: 175 909 оценённых видов и 49 505 видов под угрозой по обновлению 2026 года. Включает животных, растения и грибы. Цифры меняются при обновлении Красного списка.
+ </p>
+</section>
+
+<section class="catalog" id="catalog">
+ <div class="section-top reveal">
+  <div>
+   <div class="label">02 / SPECIES DATABASE</div>
+   <h2>База животных.</h2>
+  </div>
+  <p>Изучай виды, узнавай особенности и открывай новые истории природы.</p>
+ </div>
+ <div class="catalog-tools">
+  <input class="search" id="search" placeholder="⌕  Найти животное..." aria-label="Поиск животных">
+  <button class="filter active" data-filter="all">Все</button>
+  <button class="filter" data-filter="mammal">Млекопитающие</button>
+  <button class="filter" data-filter="bird">Птицы</button>
+  <button class="filter" data-filter="marine">Морские</button>
+  <button class="filter" data-filter="reptile">Рептилии</button>
+  <button class="filter" data-filter="favorites">Избранное ♥</button>
+ </div>
+ <div class="animal-grid" id="animalGrid"></div>
+</section>
+
+<section class="habitats" id="habitats">
+ <div class="section-top reveal">
+  <div>
+   <div class="label">03 / ECOSYSTEMS</div>
+   <h2>Миры внутри мира.</h2>
+  </div>
+  <p>Каждая экосистема имеет собственный климат, ландшафт и сообщества живых организмов.</p>
+ </div>
+ <div class="habitat-grid">
+  <div class="habitat reveal">
+   <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1000&q=85" alt="Саванна">
+   <div class="habitat-text"><h3>Саванны</h3><p>Открытые пространства, травы и крупные травоядные.</p></div>
+  </div>
+  <div class="habitat reveal">
+   <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1000&q=85" alt="Лес">
+   <div class="habitat-text"><h3>Леса</h3><p>Многоярусные экосистемы с огромным разнообразием видов.</p></div>
+  </div>
+  <div class="habitat reveal">
+   <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1000&q=85" alt="Океан">
+   <div class="habitat-text"><h3>Океаны</h3><p>Огромный водный мир от поверхности до глубин.</p></div>
+  </div>
+  <div class="habitat reveal">
+   <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=85" alt="Горы">
+   <div class="habitat-text"><h3>Горы</h3><p>Высотные пояса, суровый климат и особые виды.</p></div>
+  </div>
+  <div class="habitat reveal">
+   <img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1000&q=85" alt="Пустыня">
+   <div class="habitat-text"><h3>Пустыни</h3><p>Жизнь, приспособленная к нехватке воды.</p></div>
+  </div>
+  <div class="habitat reveal">
+   <img src="https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=1000&q=85" alt="Арктика">
+   <div class="habitat-text"><h3>Арктика</h3><p>Холодные территории, лёд и полярные животные.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="protection">
+ <div class="danger">
+  <img class="reveal" src="https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=1200&q=85" alt="Слоны в природе">
+  <div class="reveal">
+   <div class="label">04 / CONSERVATION</div>
+   <h2>Будущее дикой природы зависит от нас.</h2>
+   <p>
+    Животные и экосистемы сталкиваются с разными угрозами.
+    Среди них — разрушение мест обитания, загрязнение,
+    изменение климата, чрезмерная эксплуатация природных ресурсов
+    и незаконная торговля дикими видами.
+   </p>
+   <div class="danger-list">
+    <div class="danger-item"><span>01</span> Сохранение природных местообитаний</div>
+    <div class="danger-item"><span>02</span> Сокращение загрязнения окружающей среды</div>
+    <div class="danger-item"><span>03</span> Защита редких и исчезающих видов</div>
+    <div class="danger-item"><span>04</span> Научные исследования и экологическое образование</div>
+   </div>
+   <a class="btn" style="display:inline-block;margin-top:28px" href="https://www.iucnredlist.org/" target="_blank" rel="noopener">Красный список IUCN ↗</a>
+  </div>
+ </div>
+</section>
+
+<section class="quiz" id="quiz">
+ <div class="section-top reveal">
+  <div>
+   <div class="label">05 / KNOWLEDGE TEST</div>
+   <h2>Проверь свои знания.</h2>
+  </div>
+  <p>Небольшая викторина о животных. Проверь, насколько хорошо ты знаешь природу.</p>
+ </div>
+ <div class="quiz-box reveal">
+  <div class="quiz-count" id="quizCount">QUESTION 01 / 05</div>
+  <h3 id="question">Какое животное является самым крупным из ныне живущих?</h3>
+  <div class="answers" id="answers"></div>
+  <div class="quiz-result" id="quizResult"></div>
+  <button class="btn quiz-next" id="quizNext">Следующий вопрос →</button>
+ </div>
+</section>
+
+<footer>
+ <a href="#" class="logo">WILD<span>.</span></a>
+ <div>Digital Wildlife Encyclopedia · 2026</div>
+ <div>Факты и категории: <a href="https://www.iucnredlist.org/" target="_blank" rel="noopener">IUCN Red List</a></div>
+</footer>
+
+<div class="modal" id="modal">
+ <div class="modal-content">
+  <button class="close" id="closeModal" aria-label="Закрыть">✕</button>
+  <img id="modalImage" src="" alt="">
+  <div class="modal-body">
+   <div class="label" id="modalCategory"></div>
+   <h2 id="modalTitle"></h2>
+   <p id="modalDescription"></p>
+   <div class="modal-facts">
+    <div class="modal-fact"><small>СРЕДА ОБИТАНИЯ</small><p id="modalHabitat"></p></div>
+    <div class="modal-fact"><small>ПИТАНИЕ</small><p id="modalDiet"></p></div>
+    <div class="modal-fact"><small>ОСОБЕННОСТЬ</small><p id="modalFact"></p></div>
+    <div class="modal-fact"><small>ОХРАННЫЙ СТАТУС</small><p id="modalStatus"></p></div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<script>
+const animals = [
+{
+ id:1,name:"Африканский слон",latin:"Loxodonta africana",
+ category:"mammal",categoryName:"Млекопитающее",
+ image:"https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=900&q=85",
+ short:"Самое крупное современное наземное животное.",
+ description:"Африканский саванный слон — крупнейшее из ныне живущих наземных животных. Он живёт в сложных социальных группах, общается звуками и прикосновениями, а хобот использует для дыхания, захвата предметов и питья.",
+ habitat:"Саванны, редколесья и некоторые лесные районы Африки.",
+ diet:"Травы, листья, кора, корни и плоды.",
+ fact:"Хобот слона сочетает функции носа, руки и инструмента для добывания пищи.",
+ status:"Африканский саванный слон — Endangered (вымирающий) по IUCN."
+},
+{
+ id:2,name:"Тигр",latin:"Panthera tigris",
+ category:"mammal",categoryName:"Млекопитающее",
+ image:"https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=crop&w=900&q=85",
+ short:"Крупнейшая из современных диких кошек.",
+ description:"Тигр — крупный хищник семейства кошачьих. У каждого тигра уникальный рисунок полос. Большинство тигров ведут одиночный образ жизни и хорошо плавают.",
+ habitat:"Леса, мангровые заросли и травянистые территории Азии.",
+ diet:"Олени, кабаны и другие животные подходящего размера.",
+ fact:"Полосатый рисунок есть не только на шерсти, но и на коже.",
+ status:"Endangered — вымирающий вид по IUCN."
+},
+{
+ id:3,name:"Лев",latin:"Panthera leo",
+ category:"mammal",categoryName:"Млекопитающее",
+ image:"https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=900&q=85",
+ short:"Социальная крупная кошка, живущая группами.",
+ description:"Львы известны своей социальной организацией. Они живут прайдами, в которых особи взаимодействуют при охоте, воспитании молодняка и защите территории.",
+ habitat:"Главным образом саванны и открытые редколесья Африки.",
+ diet:"Крупные копытные и другие животные.",
+ fact:"Львы — единственные современные крупные кошки, которые обычно живут устойчивыми социальными группами.",
+ status:"У льва статус Vulnerable — уязвимый вид по IUCN; популяции различаются по регионам."
+},
+{
+ id:4,name:"Красная панда",latin:"Ailurus fulgens",
+ category:"mammal",categoryName:"Млекопитающее",
+ image:"https://images.unsplash.com/photo-1590691566903-7d7b6b7b9f4f?auto=format&fit=crop&w=900&q=85",
+ short:"Небольшое древесное животное горных лесов.",
+ description:"Красная панда — отдельный вид млекопитающих, не являющийся близким родственником большой панды. Она хорошо лазает по деревьям и большую часть времени проводит в лесу.",
+ habitat:"Горные леса Гималаев и соседних районов Азии.",
+ diet:"Преимущественно бамбук, также плоды и некоторые мелкие животные.",
+ fact:"Красная панда использует дополнительную костную структуру запястья как подобие большого пальца.",
+ status:"Endangered — вымирающий вид по IUCN."
+},
+{
+ id:5,name:"Белый медведь",latin:"Ursus maritimus",
+ category:"mammal",categoryName:"Млекопитающее",
+ image:"https://images.unsplash.com/photo-1589656966895-2f33e7653819?auto=format&fit=crop&w=900&q=85",
+ short:"Крупный хищник арктических морских льдов.",
+ description:"Белый медведь приспособлен к жизни в Арктике. Его густой мех и слой жира помогают сохранять тепло. Морской лёд имеет важнейшее значение для охоты на тюленей.",
+ habitat:"Арктика, особенно районы морского льда.",
+ diet:"В основном тюлени.",
+ fact:"Кожа белого медведя тёмная, а шерсть выглядит белой или желтоватой.",
+ status:"Vulnerable — уязвимый вид по IUCN."
+},
+{
+ id:6,name:"Серый волк",latin:"Canis lupus",
+ category:"mammal",categoryName:"Млекопитающее",
+ image:"https://images.unsplash.com/photo-1564460576398-ef55d99548b2?auto=format&fit=crop&w=900&q=85",
+ short:"Социальный хищник с развитой коммуникацией.",
+ description:"Серые волки живут семейными группами. Они используют запаховые метки, звуки, выражение тела и совместные действия для общения и охоты.",
+ habitat:"Леса, тундра, степи и горные районы Северного полушария.",
+ diet:"Копытные, мелкие млекопитающие и другие доступные животные.",
+ fact:"Вой помогает волкам поддерживать связь между членами группы.",
+ status:"Least Concern — наименее опасная категория глобально; региональные популяции могут иметь другой статус."
+},
+{
+ id:7,name:"Снежный барс",latin:"Panthera uncia",
+ category:"mammal",categoryName:"Млекопитающее",
+ image:"https://images.unsplash.com/photo-1516934024742-b461fba47600?auto=format&fit=crop&w=900&q=85",
+ short:"Редкая кошка высокогорий Центральной Азии.",
+ description:"Снежный барс живёт в холодных горных районах. Длинный хвост помогает сохранять равновесие на скалах и может служить дополнительной защитой от холода.",
+ habitat:"Высокогорья Центральной и Южной Азии.",
+ diet:"Горные копытные и более мелкие животные.",
+ fact:"Широкие лапы помогают передвигаться по снегу.",
+ status:"Vulnerable — уязвимый вид по IUCN."
+},
+{
+ id:8,name:"Большая панда",latin:"Ailuropoda melanoleuca",
+ category:"mammal",categoryName:"Млекопитающее",
+ image:"https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?auto=format&fit=crop&w=900&q=85",
+ short:"Медведь, рацион которого в основном состоит из бамбука.",
+ description:"Большая панда — представитель семейства медвежьих. Она питается преимущественно бамбуком и проводит много времени за его поиском и поеданием.",
+ habitat:"Горные бамбуковые леса центрального Китая.",
+ diet:"Преимущественно бамбук.",
+ fact:"У панды есть увеличенная кость запястья, помогающая удерживать стебли бамбука.",
+ status:"Vulnerable — уязвимый вид по IUCN."
+},
+{
+ id:9,name:"Синий кит",latin:"Balaenoptera musculus",
+ category:"marine",categoryName:"Морское животное",
+ image:"https://images.unsplash.com/photo-1568430462989-44163eb1752f?auto=format&fit=crop&w=900&q=85",
+ short:"Самое крупное известное животное на Земле.",
+ description:"Синий кит — морское млекопитающее и усатый кит. Он фильтрует воду с помощью китового уса и питается главным образом крилем.",
+ habitat:"Океаны по всему миру, с сезонными миграциями.",
+ diet:"Крилем и другими мелкими ракообразными.",
+ fact:"Синий кит — крупнейшее животное, известное науке.",
+ status:"Endangered — вымирающий вид по IUCN."
+},
+{
+ id:10,name:"Зелёная морская черепаха",latin:"Chelonia mydas",
+ category:"marine",categoryName:"Морское животное",
+ image:"https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?auto=format&fit=crop&w=900&q=85",
+ short:"Морская черепаха, связанная с тёплыми морями.",
+ description:"Зелёная морская черепаха проводит большую часть жизни в океане, но самки возвращаются на сушу, чтобы откладывать яйца на песчаных пляжах.",
+ habitat:"Тропические и субтропические моря и прибрежные районы.",
+ diet:"Взрослые особи преимущественно питаются морскими травами и водорослями.",
+ fact:"Пол черепашат у некоторых популяций зависит от температуры инкубации яиц.",
+ status:"Endangered — вымирающий вид по IUCN."
+},
+{
+ id:11,name:"Сапсан",latin:"Falco peregrinus",
+ category:"bird",categoryName:"Птица",
+ image:"https://images.unsplash.com/photo-1452570053594-1b985d6ea890?auto=format&fit=crop&w=900&q=85",
+ short:"Хищная птица, известная стремительным пикированием.",
+ description:"Сапсан встречается на разных континентах. Он охотится преимущественно на птиц, часто захватывая добычу в воздухе.",
+ habitat:"Скалы, побережья, открытые пространства и города.",
+ diet:"В основном другие птицы.",
+ fact:"Сапсан считается самой быстрой птицей в пикировании.",
+ status:"Least Concern — наименее опасная категория по IUCN."
+},
+{
+ id:12,name:"Комодский варан",latin:"Varanus komodoensis",
+ category:"reptile",categoryName:"Рептилия",
+ image:"https://images.unsplash.com/photo-1535591273668-578e31182c4f?auto=format&fit=crop&w=900&q=85",
+ short:"Крупнейшая современная ящерица.",
+ description:"Комодский варан — крупная хищная ящерица, обитающая на нескольких индонезийских островах. Он обладает мощным телом, острыми зубами и развитым обонянием.",
+ habitat:"Некоторые острова Индонезии.",
+ diet:"Падаль и животная добыча.",
+ fact:"Комодский варан использует раздвоенный язык для сбора частиц запаха.",
+ status:"Endangered — вымирающий вид по IUCN."
+}
+];
+
+const grid=document.getElementById("animalGrid");
+const search=document.getElementById("search");
+let currentFilter="all";
+let favorites=JSON.parse(localStorage.getItem("wildFavorites")||"[]");
+
+function renderAnimals(){
+ const query=search.value.toLowerCase().trim();
+ let list=animals.filter(a=>{
+  const matchesText=(a.name+" "+a.latin+" "+a.categoryName).toLowerCase().includes(query);
+  const matchesCategory=currentFilter==="all"||
+   (currentFilter==="favorites"?favorites.includes(a.id):a.category===currentFilter);
+  return matchesText&&matchesCategory;
+ });
+ grid.innerHTML="";
+ if(!list.length){
+  grid.innerHTML='<div class="empty">Ничего не найдено. Попробуй другое название.</div>';
+  return;
+ }
+ list.forEach((a,i)=>{
+  const card=document.createElement("article");
+  card.className="animal-card reveal show";
+  card.innerHTML=`
+   <div class="animal-photo">
+    <img src="${a.image}" alt="${a.name}" loading="lazy">
+    <span class="animal-number">WILD / ${String(a.id).padStart(2,"0")}</span>
+   </div>
+   <div class="animal-info">
+    <div class="animal-category">${a.categoryName}</div>
+    <h3>${a.name}</h3>
+    <p>${a.short}</p>
+    <div class="card-bottom">
+     <button class="details-btn" data-details="${a.id}">Изучить вид ↗</button>
+     <button class="favorite ${favorites.includes(a.id)?"saved":""}" data-fav="${a.id}" aria-label="Добавить в избранное">${favorites.includes(a.id)?"♥":"♡"}</button>
+    </div>
+   </div>`;
+  grid.appendChild(card);
+ });
+}
+
+function toggleFavorite(id){
+ if(favorites.includes(id)){
+  favorites=favorites.filter(x=>x!==id);
+ }else{
+  favorites.push(id);
+ }
+ localStorage.setItem("wildFavorites",JSON.stringify(favorites));
+ renderAnimals();
+}
+
+const modal=document.getElementById("modal");
+function openDetails(id){
+ const a=animals.find(x=>x.id===id);
+ if(!a)return;
+ document.getElementById("modalImage").src=a.image;
+ document.getElementById("modalImage").alt=a.name;
+ document.getElementById("modalCategory").textContent=a.categoryName+" / "+a.latin;
+ document.getElementById("modalTitle").textContent=a.name;
+ document.getElementById("modalDescription").textContent=a.description;
+ document.getElementById("modalHabitat").textContent=a.habitat;
+ document.getElementById("modalDiet").textContent=a.diet;
+ document.getElementById("modalFact").textContent=a.fact;
+ document.getElementById("modalStatus").textContent=a.status;
+ modal.classList.add("open");
+ document.body.style.overflow="hidden";
+}
+function closeModal(){
+ modal.classList.remove("open");
+ document.body.style.overflow="";
+}
+grid.addEventListener("click",e=>{
+ const detail=e.target.closest("[data-details]");
+ const fav=e.target.closest("[data-fav]");
+ if(detail)openDetails(Number(detail.dataset.details));
+ if(fav)toggleFavorite(Number(fav.dataset.fav));
+});
+document.getElementById("closeModal").onclick=closeModal;
+modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+
+document.querySelectorAll(".filter").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  currentFilter=btn.dataset.filter;
+  renderAnimals();
+ });
+});
+search.addEventListener("input",renderAnimals);
+renderAnimals();
+
+document.getElementById("menuBtn").onclick=()=>{
+ document.getElementById("navLinks").classList.toggle("open");
+};
+document.querySelectorAll(".nav-links a").forEach(a=>{
+ a.addEventListener("click",()=>document.getElementById("navLinks").classList.remove("open"));
+});
+
+const questions=[
+ {q:"Какое животное является самым крупным из ныне живущих?",a:["Африканский слон","Синий кит","Жираф","Белый медведь"],correct:1,ex:"Синий кит — крупнейшее известное животное на Земле."},
+ {q:"Чем преимущественно питается большая панда?",a:["Рыбой","Мясом","Бамбуком","Орехами"],correct:2,ex:"Основу рациона большой панды составляет бамбук."},
+ {q:"Где обитает белый медведь?",a:["Антарктида","Арктика","Саванна","Амазония"],correct:1,ex:"Белые медведи живут в Арктике и зависят от морского льда."},
+ {q:"Какая птица известна самой высокой скоростью в пикировании?",a:["Орёл","Сапсан","Альбатрос","Сова"],correct:1,ex:"Сапсан — рекордсмен среди птиц по скорости пикирующего полёта."},
+ {q:"Как называется крупнейшая современная ящерица?",a:["Игуана","Хамелеон","Комодский варан","Геккон"],correct:2,ex:"Комодский варан — крупнейшая современная ящерица."}
+];
+let qIndex=0,score=0,answered=false;
+const question=document.getElementById("question");
+const answers=document.getElementById("answers");
+const result=document.getElementById("quizResult");
+const next=document.getElementById("quizNext");
+
+function showQuestion(){
+ answered=false;
+ result.textContent="";
+ next.style.display="none";
+ const q=questions[qIndex];
+ document.getElementById("quizCount").textContent=`QUESTION ${String(qIndex+1).padStart(2,"0")} / 05`;
+ question.textContent=q.q;
+ answers.innerHTML="";
+ q.a.forEach((answer,i)=>{
+  const btn=document.createElement("button");
+  btn.className="answer";
+  btn.textContent=answer;
+  btn.onclick=()=>chooseAnswer(i,btn);
+  answers.appendChild(btn);
+ });
+}
+function chooseAnswer(index,button){
+ if(answered)return;
+ answered=true;
+ const q=questions[qIndex];
+ [...answers.children].forEach((b,i)=>{
+  b.disabled=true;
+  if(i===q.correct)b.classList.add("correct");
+ });
+ if(index===q.correct){
+  score++;
+  result.textContent="✓ Верно! "+q.ex;
+ }else{
+  button.classList.add("wrong");
+  result.textContent="Не совсем. "+q.ex;
+ }
+ next.style.display="inline-block";
+}
+next.onclick=()=>{
+ qIndex++;
+ if(qIndex<questions.length){
+  showQuestion();
+ }else{
+  document.getElementById("quizCount").textContent="RESULT / 05";
+  question.textContent=`Ты набрал ${score} из ${questions.length} баллов!`;
+  answers.innerHTML="";
+  result.textContent=score===5?"Отличный результат! Ты настоящий исследователь природы.":"Спасибо за участие! Изучай животных и попробуй ещё раз.";
+  next.textContent="Пройти ещё раз";
+  next.onclick=()=>{
+   qIndex=0;score=0;
+   next.textContent="Следующий вопрос →";
+   showQuestion();
+  };
+ }
+};
+showQuestion();
+
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add("show");
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
